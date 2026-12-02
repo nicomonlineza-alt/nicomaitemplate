@@ -30,7 +30,6 @@ async function supabaseRequest(path: string, token: string, init: RequestInit = 
       apikey: SUPABASE_PUBLISHABLE_KEY,
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
-      ...(init.headers ?? {}),
     },
   });
   const raw = await response.text();
