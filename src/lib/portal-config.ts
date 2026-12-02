@@ -20,6 +20,7 @@ export const portalConfig: PortalConfig = {
     { id: "overview", label: "Dashboard", description: "Business overview and approvals", enabled: true },
     { id: "workforce", label: "AI Workforce", description: "Team status, tasks, and permissions", enabled: true },
     { id: "sales", label: "Sales & Leads", description: "Lead flow and pipeline management", enabled: true },
+    { id: "marketplace", label: "Marketplace AI", description: "Product catalogue, customer enquiries, and AI sales conversations", enabled: true },
     { id: "customers", label: "Customers", description: "Customer records and communication", enabled: true },
     { id: "marketing", label: "Marketing", description: "Campaigns and content approvals", enabled: true },
     { id: "accounting", label: "Accounting", description: "Invoices and finance administration", enabled: true },
