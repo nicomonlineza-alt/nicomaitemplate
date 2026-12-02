@@ -5,7 +5,7 @@ import {
   ClipboardCheck, Clock3, Command, CreditCard, FileText, Filter, FolderOpen,
   LayoutDashboard, Link2, ListChecks, Menu, MessageSquare, MoreHorizontal,
   PanelLeftClose, Plus, Search, Settings2, ShieldCheck, Sparkles, Users,
-  Workflow, X, Zap,
+  Workflow, X, Zap, ShoppingBag,
   type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -17,17 +17,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { portalConfig, aiEmployees, leadRecords, customerRecords, approvalsSeed } from "@/lib/portal-config";
+import { MarketplaceDashboard } from "@/components/admin/marketplace-dashboard";
 
-type PageId = "overview" | "workforce" | "sales" | "customers" | "marketing" | "accounting" | "documents" | "reports" | "integrations" | "settings" | "audit";
+type PageId = "overview" | "workforce" | "sales" | "marketplace" | "customers" | "marketing" | "accounting" | "documents" | "reports" | "integrations" | "settings" | "audit";
 
 const navIcons: Record<PageId, LucideIcon> = {
-  overview: LayoutDashboard, workforce: Workflow, sales: BriefcaseBusiness,
+  overview: LayoutDashboard, workforce: Workflow, sales: BriefcaseBusiness, marketplace: ShoppingBag,
   customers: Users, marketing: Sparkles, accounting: CreditCard, documents: FolderOpen,
   reports: Activity, integrations: Link2, settings: Settings2, audit: ClipboardCheck,
 };
 
 const pageTitles: Record<PageId, string> = {
-  overview: "Dashboard", workforce: "AI Workforce", sales: "Sales & Leads",
+  overview: "Dashboard", workforce: "AI Workforce", sales: "Sales & Leads", marketplace: "Marketplace AI",
   customers: "Customers", marketing: "Marketing", accounting: "Accounting",
   documents: "Documents", reports: "Reports", integrations: "Integrations",
   settings: "Settings", audit: "Audit Log",
@@ -204,6 +205,7 @@ export function AdminPortal() {
     if(active==="overview") return <Dashboard approvals={filteredApprovals} onApprove={approve} onEmployee={setEmployeeId} onNavigate={setActive}/>;
     if(active==="workforce") return <WorkforcePage onEmployee={setEmployeeId}/>;
     if(active==="sales") return <SalesPage search={search}/>;
+    if(active==="marketplace") return <MarketplaceDashboard/>;
     if(active==="customers") return <CustomersPage search={search}/>;
     if(active==="marketing") return <MarketingPage/>;
     if(active==="accounting") return <AccountingPage/>;
