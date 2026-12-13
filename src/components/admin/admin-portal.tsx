@@ -86,8 +86,10 @@ function ActivityRows({ items }: { items: { icon: LucideIcon; text: React.ReactN
 }
 
 function WorkspaceSidebar({ active, onNavigate, collapsed, onCollapse, mobile = false, onClose }: { active: PageId; onNavigate: (page: PageId) => void; collapsed: boolean; onCollapse?: () => void; mobile?: boolean; onClose?: () => void }) {
-  const main = portalConfig.modules.slice(0, 9);
-  const admin = portalConfig.modules.slice(9);
+  const allModules = portalConfig.modules;
+  const main = allModules.slice(0, 9);
+  const admin = allModules.slice(9);
+  const activeIndex = Math.max(0, allModules.findIndex((module) => module.id === active));
   const items = (list: typeof main) => list.map((module) => {
     const Icon = navIcons[module.id as PageId];
     const selected = active === module.id;
@@ -95,8 +97,17 @@ function WorkspaceSidebar({ active, onNavigate, collapsed, onCollapse, mobile = 
   });
   return <aside className={`flex h-full flex-col border-r border-border/80 bg-surface-quiet/85 ${mobile ? "w-full" : collapsed ? "w-[72px]" : "w-[248px]"}`}>
     <div className={`flex h-[68px] shrink-0 items-center border-b border-border/80 px-4 ${collapsed && !mobile ? "justify-center" : "justify-between"}`}><div className="flex min-w-0 items-center gap-3"><div className="grid size-9 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground shadow-[0_0_22px_-8px_var(--primary)]"><Zap className="size-[18px] fill-current" /></div>{(!collapsed || mobile) && <div className="min-w-0"><p className="truncate font-display text-[15px] font-semibold tracking-tight text-foreground">{portalConfig.company.name}<span className="text-primary">.</span></p><p className="text-[10px] text-muted-foreground">{portalConfig.company.descriptor}</p></div>}</div>{mobile ? <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close navigation"><X /></Button> : !collapsed && <Button variant="ghost" size="icon" className="size-8 text-muted-foreground" onClick={onCollapse} aria-label="Collapse sidebar" title="Collapse sidebar"><PanelLeftClose className="size-4" /></Button>}</div>
-    <div className="px-3 pt-5"><p className={`mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground/70 ${collapsed && !mobile ? "sr-only" : ""}`}>Workspace</p><nav className="space-y-1">{items(main)}</nav></div>
-    <div className="mt-6 px-3"><p className={`mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground/70 ${collapsed && !mobile ? "sr-only" : ""}`}>Administration</p><nav className="space-y-1">{items(admin)}</nav></div>
+    <div className="flex min-h-0 flex-1 items-start gap-1 px-2 pt-5">
+      <div className="min-w-0 flex-1">
+        <div className="px-1"><p className={`mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground/70 ${collapsed && !mobile ? "sr-only" : ""}`}>Workspace</p><nav className="space-y-1">{items(main)}</nav></div>
+        <div className="mt-6 px-1"><p className={`mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground/70 ${collapsed && !mobile ? "sr-only" : ""}`}>Administration</p><nav className="space-y-1">{items(admin)}</nav></div>
+      </div>
+      {(!collapsed || mobile) && <div className="mt-[34px] flex w-7 shrink-0 flex-col items-center gap-2" title="Slide to switch workspace sections">
+        <span className="text-[8px] font-semibold uppercase tracking-wider text-muted-foreground">Nav</span>
+        <input type="range" min={0} max={Math.max(0, allModules.length - 1)} step={1} value={activeIndex} aria-label="Navigate workspace sections" aria-valuetext={allModules[activeIndex]?.label ?? "Dashboard"} onChange={(event) => { const module = allModules[Number(event.target.value)]; if (module) { onNavigate(module.id as PageId); onClose?.(); } }} className="h-[490px] w-6 cursor-pointer accent-primary [writing-mode:vertical-lr] [direction:ltr]" />
+        <span className="text-[8px] text-muted-foreground">12</span>
+      </div>}
+    </div>
     <div className="mt-auto p-3"><div className={`rounded-lg border border-border/80 bg-card/80 p-3 ${collapsed && !mobile ? "hidden" : ""}`}><div className="flex items-center gap-2"><ShieldCheck className="size-4 text-positive" /><span className="text-xs font-medium text-foreground">Workspace protected</span></div><p className="mt-1.5 text-[10px] leading-4 text-muted-foreground">AI actions with business impact wait for your approval.</p><Button variant="link" className="mt-1 h-auto p-0 text-[10px] text-info" onClick={() => onNavigate("settings")}>Review safeguards <ArrowRight className="size-3" /></Button></div><div className={`mt-3 flex items-center gap-2 rounded-md px-2 py-2 ${collapsed && !mobile ? "justify-center" : ""}`}><Avatar name="Alex Morgan" tone="blue" size="sm" />{(!collapsed || mobile) && <div className="min-w-0 flex-1"><p className="truncate text-xs font-medium text-foreground">Alex Morgan</p><p className="text-[10px] text-muted-foreground">Workspace owner</p></div>}{(!collapsed || mobile) && <MoreHorizontal className="size-4 text-muted-foreground" />}</div></div>
   </aside>;
 }
