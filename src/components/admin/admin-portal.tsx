@@ -104,7 +104,7 @@ function WorkspaceSidebar({ active, onNavigate, collapsed, onCollapse, mobile = 
       </div>
       {(!collapsed || mobile) && <div className="mt-[34px] flex w-7 shrink-0 flex-col items-center gap-2" title="Slide to switch workspace sections">
         <span className="text-[8px] font-semibold uppercase tracking-wider text-muted-foreground">Nav</span>
-        <input type="range" min={0} max={Math.max(0, allModules.length - 1)} step={1} value={activeIndex} aria-label="Navigate workspace sections" aria-valuetext={allModules[activeIndex]?.label ?? "Dashboard"} onChange={(event) => { const module = allModules[Number(event.target.value)]; if (module) { onNavigate(module.id as PageId); onClose?.(); } }} className="h-[490px] w-6 cursor-pointer accent-primary [writing-mode:vertical-lr] [direction:rtl]" />
+        <input type="range" min={0} max={Math.max(0, allModules.length - 1)} step={1} value={activeIndex} aria-label="Navigate workspace sections" aria-valuetext={allModules[activeIndex]?.label ?? "Dashboard"} onChange={(event) => { const module = allModules[Number(event.target.value)]; if (module) { onNavigate(module.id as PageId); onClose?.(); } }} className="h-[490px] w-6 cursor-pointer accent-primary [writing-mode:vertical-lr] [direction:ltr]" />
         <span className="text-[8px] text-muted-foreground">12</span>
       </div>}
     </div>
